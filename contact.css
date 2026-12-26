@@ -75,7 +75,3 @@
   .ct-rows { grid-template-columns: 1fr 1fr; }
   .ct-row + .ct-row { border-top: 0; padding-left: 24px; }
 }
-@keyframes ct-open { from { clip-path: inset(0 100% 0 0 round var(--round)); } }
-.moves .ct-slab { animation: ct-open .9s var(--settle) .15s backwards; }
-.moves .ct-lead, .moves .ct-row { animation: rise .7s var(--settle) .35s backwards; }
-.moves .ct-row + .ct-row { animation-delay: .45s; }

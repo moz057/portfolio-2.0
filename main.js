@@ -33,12 +33,19 @@
   const address = (project) => "project.html?p=" + encodeURIComponent(project.id);
   const outside = (label, url, cls) => el("a", { class: cls, href: url, target: "_blank", rel: "noopener" }, label);
 
-  // Rises into place once, when first scrolled to.
+  // Fades in once, when first scrolled to. A picture that is still loading waits for its file.
   const watcher = new IntersectionObserver((entries) => {
-    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("seen"); watcher.unobserve(entry.target); }
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      watcher.unobserve(target);
+      const show = () => target.classList.add("seen"), img = target.matches(".waits") && target.querySelector("img");
+      if (!img || img.complete) show();
+      else for (const type of ["load", "error"]) img.addEventListener(type, show, { once: true });
+    }
   }, { rootMargin: "0px 0px -8% 0px" });
+  // Pictures fade without moving.
   function reveal(node) { node.classList.add("waits"); watcher.observe(node); }
-  // Smaller things come up softly, one after another within their group.
+  // Words and buttons fade in with a slight lift, one after another within their group.
   function arrive(nodes) {
     const groups = new Map();
     for (const node of nodes) {
@@ -84,10 +91,9 @@
       return card;
     }));
 
-    list.querySelectorAll("h3").forEach(rise);
     if (!cameFrom() && !location.hash && scrollY < 40) rise($("[data-hero-name]"));
-    rise($(".about h2"));
     fill($("[data-about-work]"));
+    leave($(".hero"), $(".hero-words"));
     // Projects that sit side by side share one stop on the rail.
     const rows = [];
     [...list.children].forEach((card, i) => {
@@ -124,13 +130,12 @@
       words.forEach((word, i) => (word.style.opacity = t === 1 ? "" : (.15 + .85 * between(t * (words.length + 3), i, i + 3)).toFixed(3)));
     });
   }
-  // A heading slides in from the side.
-  function slide(node) {
-    onScroll(node, (p, top) => {
-      // On a short page it may never get halfway up, so it finishes at the last scroll position.
-      const end = Math.max(innerHeight * .55, top + scrollY - (root.scrollHeight - innerHeight) + 8);
-      const t = p === null || end >= innerHeight ? 1 : between(top, innerHeight, end);
-      node.style.transform = t === 1 ? "" : `translateX(-${((1 - t) ** 2 * 45).toFixed(2)}%)`;
+  // The first words fade out as they are scrolled away.
+  function leave(section, words) {
+    onScroll(section, (p, top, h) => {
+      const left = p === null ? 1 : 1 - between(scrollY / h, .12, .55);
+      words.style.opacity = left.toFixed(3);
+      words.style.pointerEvents = left < .1 ? "none" : ""; // nothing to press where nothing shows
     });
   }
   // Words come up from behind their own baseline, once.
@@ -153,10 +158,10 @@
 
   // The dots in the hero. There is nothing to see until the cursor is there: then dots
   // fade in around it and swell close in. They keep clear of the words, and pointing
-  // at words lets them fade out. Pressing sends a ring of dots outwards. Touch screens
+  // at words lets them fade out. Pressing sends out ripples. Touch screens
   // have no cursor, so there the dots roam by themselves and follow the finger.
   function dotSwell(canvas) {
-    const hero = canvas.parentNode, pen = canvas.getContext("2d"), gap = 16, sizes = new Map();
+    const hero = canvas.parentNode, pen = canvas.getContext("2d"), gap = 16, calm = 2600, sizes = new Map(); // calm: how long a ripple lasts
     let words = [], rings = [], measured = 0, touched = 0, nextRing = 3500, w = 0, h = 0, ink = "", loop = 0;
     let cx = -9999, cy = -9999; // the cursor, in window coordinates
 
@@ -232,20 +237,32 @@
         sizes.set(key, s);
         shown.set(key, s);
       }
-      // Each press is a ring that widens, slows down and fades.
-      rings = rings.filter((ring) => now - ring.start < 1300);
+      // Each press is a drop in water: a few waves one behind the other, spreading, slowing
+      // down and flattening out. "lift" is the height of the water at a dot, and the dots
+      // lean with the slope, so they sway as a wave goes by. Drops that meet add up.
+      rings = rings.filter((ring) => now - ring.start < calm);
+      const water = new Map();
       for (const ring of rings) {
-        const age = Math.max(0, now - ring.start) / 1300, far = (1 - (1 - age) ** 2) * (wide.matches ? 620 : 420), band = 34 + 40 * age;
-        cells(ring.x - far - band, ring.x + far + band, ring.y - far - band, ring.y + far + band, (key, px, py) => {
-          const n = 1 - Math.abs(Math.hypot(px - ring.x, py - ring.y) - far) / band;
-          if (n > 0) shown.set(key, Math.max(shown.get(key) || 0, n * (1 - age) ** .8 * .95));
+        const age = Math.max(0, now - ring.start) / calm, front = (1 - (1 - age) ** 1.7) * (wide.matches ? 640 : 460), length = 58 + 26 * age;
+        cells(ring.x - front - 40, ring.x + front + 40, ring.y - front - 40, ring.y + front + 40, (key, px, py) => {
+          const dx = px - ring.x, dy = py - ring.y, d = Math.hypot(dx, dy) || 1, behind = front - d;
+          const height = (behind < 0 ? Math.exp(-((behind / 20) ** 2)) : Math.exp(-behind / (length * 2.2))) * (1 - age) ** .8 / Math.sqrt(1 + d / 700);
+          if (height < .01) return;
+          const turn = behind / length * 6.2832, lean = Math.sin(turn) * height * 7 / d;
+          const at = water.get(key) || { lift: 0, x: 0, y: 0 };
+          at.lift += Math.cos(turn) * height; at.x += dx * lean; at.y += dy * lean;
+          water.set(key, at);
         });
         busy = true;
+      }
+      for (const [key, { lift }] of water) {
+        const under = shown.get(key) || 0; // dots already there swell on a crest and shrink in a dip
+        shown.set(key, Math.max(0, Math.min(1, Math.max(under * (1 + lift * .8), Math.max(0, lift) ** .75))));
       }
 
       pen.fillStyle = ink;
       for (const [key, value] of shown) {
-        const [i, j] = key.split(","), px = i * gap + gap / 2, py = j * gap + gap / 2;
+        const [i, j] = key.split(","), sway = water.get(key), px = i * gap + gap / 2 + (sway?.x || 0), py = j * gap + gap / 2 + (sway?.y || 0);
         const s = value * between(h - py, 0, 60), n = between(s, .4, .97), swell = n * n * (3 - 2 * n);
         // Next to the words a dot shrinks to fit, so it comes close but never touches.
         const r = Math.min(small + swell * (big - small), away(px, py) - 4);
@@ -389,7 +406,7 @@
       wake();
     }
     function paint(now) {
-      const t = now / 1000 + 20, size = h * .5, ratio = w / h;
+      const t = now / 1000 * 1.7 + 20, size = h * .5, ratio = w / h;
       pen.clearRect(0, 0, w, h);
       pen.fillStyle = getComputedStyle(canvas).color;
       pen.beginPath();
@@ -531,10 +548,8 @@
       const shot = el("a", { class: "shot", href: address(item), "data-id": item.id, tabindex: "-1", draggable: "false" },
         picture(item.images.desktop, { lazy: i > 0, alt: "Open " + item.name }));
       if (item.id !== cameFrom()) reveal(shot);
-      const title = el("h2", {}, item.name);
-      rise(title);
       return el("article", { class: "all-row" }, shot, el("div", { class: "project-words" },
-        title,
+        el("h2", {}, item.name),
         el("p", {}, item.summary),
         el("p", { class: "go" },
           el("a", { class: "plain", href: address(item), "data-id": item.id, "aria-label": "View project: " + item.name }, "View project"),
@@ -579,7 +594,6 @@
       ...(more.length ? [el("div", { class: "project-more" }, ...more)] : []),
       ...(next ? [el("a", { class: "next", href: address(next) }, el("span", {}, "Next project"), el("strong", {}, next.name))] : []));
     rise(page.querySelector("h1"));
-    if (next) rise(page.querySelector(".next strong"));
     rail([[page.querySelector(".project-top"), "the top"], [page.querySelector(".project-facts"), "About the project"], [page.querySelector(".project-more"), "More images"], [page.querySelector(".next"), "Next project"], [$(".contact"), "Message me"]]);
   }
 
@@ -591,7 +605,6 @@
     $("[data-me-make]").replaceChildren(...make.map(({ name, text }) => el("div", {}, el("dt", {}, name), el("dd", {}, text))));
     if (photo) $(".me-top").append(el("div", { class: "about-photo" }, picture(photo, { lazy: false })));
     rise($(".me h1"));
-    document.querySelectorAll(".me dt").forEach(rise);
     rail([[$(".me-top"), "the top"], [$(".me-make"), "What I make"], [$(".me-facts"), "Outside client work"], [$(".contact"), "Message me"]]);
   }
 
@@ -608,7 +621,6 @@
       $("[data-links]").hidden = false;
       $("[data-links]").append(...links.map((link) => outside(link.label, link.url, "plain")));
     }
-    slide($(".contact h2"));
   }
 
   /* ---------- Moving between pages ---------- */
@@ -660,9 +672,10 @@
   }
   if (document.body.dataset.page === "about") aboutMe();
   footer();
-  arrive(document.querySelectorAll(".project-words p, .about-more, .work-all .button, .me-lead, .me dd, .me-facts p, .me-facts .button, .project-top p, .project-facts > div, .contact-ways > *"));
+  arrive(document.querySelectorAll(".project-words > *, .about h2, .about-me, .about-more, .about-photo, .work-all .button, .me-lead, .me h2, .me dt, .me dd, .me-facts p, .me-facts .button, .project-top p, .project-facts > div, .next > *, .ct-lead, .ct-slab, .ct-row, .ct-links, .contact h2, .contact-ways > *"));
   if ($(".swell")) dotSwell($(".swell"));
   flow($(".flow"));
+  reveal($(".flow"));
   const queue = () => { if (!queued) queued = requestAnimationFrame(update); };
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramson Granada, web designer and developer</title>
+<meta name="description" content="I design and build websites. See my work and message me on Instagram.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ramson Granada">
+<meta property="og:description" content="I design and build websites.">
+<!-- When the site has an address, put it in front: https://your-address/images/preview.jpg -->
+<meta property="og:image" content="images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="expect" href="#page-end" blocking="render">
+<script src="look.js" data-opening></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="bar">
+  <a class="bar-name" href="index.html" aria-label="Ramson. Home"><span data-logo>Ramson</span><span class="dot">.</span></a>
+  <nav aria-label="Main">
+    <a class="bar-work" href="projects.html">Projects</a>
+    <a class="bar-about" href="about.html">About</a>
+    <a class="bar-contact" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas class="swell" aria-hidden="true"></canvas>
+    <div class="hero-words">
+      <p class="status" data-hero-status>Open for website projects</p>
+      <h1 data-hero-name>Ramson Granada</h1>
+      <p class="line" data-hero-line>I build simple websites.</p>
+      <div class="hero-buttons">
+        <a class="button" href="projects.html">See the work <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <a class="button quiet" data-hero-github href="https://github.com/moz057" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <h2 class="unseen" id="work-title">Work</h2>
+    <div class="projects">
+      <noscript><p class="offer">The project gallery needs JavaScript. You can still message me below and I will send you my work.</p></noscript>
+    </div>
+    <p class="work-all"><a class="button" href="projects.html">All projects</a></p>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">What I make</h2>
+    <div class="about-words">
+      <p data-about-work>I make simple websites, from landing pages to online shops and booking sites.</p>
+      <p class="about-me" data-about hidden></p>
+      <p class="about-more"><a class="plain" href="about.html">More about me</a></p>
+    </div>
+  </section>
+</main>
+<footer class="contact" id="contact">
+  <div class="ask">
+    <h2 id="contact-title">Message me</h2>
+    <div class="contact-ways">
+      <a class="button" data-instagram href="https://ig.me/m/rmsn_grnd">Message on Instagram</a>
+      <p><a class="plain" data-email href="mailto:ramsonmaxwell57@gmail.com">ramsonmaxwell57@gmail.com</a></p>
+      <p><a class="plain" data-phone href="tel:+639171563368">0917 156 3368</a></p>
+      <p class="more-links" data-links hidden></p>
+    </div>
+  </div>
+  <canvas class="flow" aria-hidden="true"></canvas>
+  <div class="foot">
+    <a class="bar-name" href="index.html" aria-label="Ramson. Home"><span data-logo>Ramson</span><span class="dot">.</span></a>
+    <nav aria-label="Footer">
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="main.js"></script>
+<i id="page-end" hidden></i>
+</body>
+</html>

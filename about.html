@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Ramson Granada</title>
+<meta name="description" content="Ramson Granada is a Computer Science student from Bohol who makes simple websites.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About Ramson Granada">
+<meta property="og:description" content="A Computer Science student from Bohol who makes simple websites.">
+<!-- When the site has an address, put it in front: https://your-address/images/preview.jpg -->
+<meta property="og:image" content="images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="expect" href="#page-end" blocking="render">
+<script src="look.js"></script>
+</head>
+<body data-page="about">
+<a class="skip" href="#main">Skip to about me</a>
+<header class="bar">
+  <a class="bar-name" href="index.html" aria-label="Ramson. Home"><span data-logo>Ramson</span><span class="dot">.</span></a>
+  <nav aria-label="Main">
+    <a class="bar-work" href="projects.html">Projects</a>
+    <a class="bar-about" href="about.html" aria-current="page">About</a>
+    <a class="bar-contact" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="me" id="main" tabindex="-1">
+  <div class="me-top">
+    <h1>About me</h1>
+    <p class="me-lead" data-me-lead>I’m Ramson, a second-year Computer Science student from Bohol, Philippines.</p>
+  </div>
+
+  <!-- about.html's words come from "about" in content.js. These are the same, for when scripts are off. -->
+  <section class="me-make" id="make" aria-labelledby="make-title">
+    <h2 id="make-title">What I make</h2>
+    <dl data-me-make>
+      <div><dt>Landing pages</dt><dd>One page that says what you offer and gets people to message you.</dd></div>
+      <div><dt>Online shops</dt><dd>A place to show your products and take orders.</dd></div>
+      <div><dt>Booking websites</dt><dd>Customers pick a date and book without a long chat.</dd></div>
+    </dl>
+  </section>
+
+  <section class="me-facts" aria-labelledby="facts-title">
+    <h2 id="facts-title">Outside client work</h2>
+    <div>
+      <p data-me-also>I study at the University of San Carlos. I also build campus tools, study apps and multiplayer games.</p>
+      <a class="button" href="projects.html">See the work</a>
+    </div>
+  </section>
+</main>
+<footer class="contact" id="contact">
+  <div class="ask">
+    <h2 id="contact-title">Message me</h2>
+    <div class="contact-ways">
+      <a class="button" data-instagram href="https://ig.me/m/rmsn_grnd">Message on Instagram</a>
+      <p><a class="plain" data-email href="mailto:ramsonmaxwell57@gmail.com">ramsonmaxwell57@gmail.com</a></p>
+      <p><a class="plain" data-phone href="tel:+639171563368">0917 156 3368</a></p>
+      <p class="more-links" data-links hidden></p>
+    </div>
+  </div>
+  <canvas class="flow" aria-hidden="true"></canvas>
+  <div class="foot">
+    <a class="bar-name" href="index.html" aria-label="Ramson. Home"><span data-logo>Ramson</span><span class="dot">.</span></a>
+    <nav aria-label="Footer">
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="main.js"></script>
+<i id="page-end" hidden></i>
+</body>
+</html>

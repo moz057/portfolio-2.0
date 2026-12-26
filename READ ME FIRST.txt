@@ -1,0 +1,26 @@
+RAMSON'S PORTFOLIO
+
+To see the site
+  Extract the zip first, then double-click index.html. It opens in your browser.
+  No installation and no internet connection needed.
+
+To change your details or projects
+  Open content.js in Notepad or VS Code, edit the text between the quotes,
+  save, and refresh the browser. It is the only file you need to edit.
+
+To change the starting colour
+  Open look.js and change "black" on the line marked "the colour people see first"
+  to "white".
+
+To add screenshots
+  Put them in the images folder and write their names in content.js.
+  Best sizes: about 1600 px wide for "large" and 800 px wide for "small".
+
+Before publishing
+  Replace every "Sample text" and sample image.
+  In each .html file, put your site address in front of images/preview.jpg
+  on the og:image line, so the picture shows when your link is shared.
+  Your email and phone number will be visible to anyone who opens the site.
+
+Both fonts are free to use. Archivo (the logo) has its licence in fonts/OFL.txt,
+and TeX Gyre Heros (everything else) in fonts/HEROS-LICENSE.txt.

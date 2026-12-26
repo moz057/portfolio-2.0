@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Ramson Granada</title>
+<meta name="description" content="Message Ramson Granada on Instagram, send an email or call about a website.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact Ramson Granada">
+<meta property="og:description" content="Message me on Instagram, send an email or call.">
+<!-- When the site has an address, put it in front: https://your-address/images/preview.jpg -->
+<meta property="og:image" content="images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="contact.css">
+<link rel="expect" href="#page-end" blocking="render">
+<script src="look.js"></script>
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">Skip to contact details</a>
+<header class="bar">
+  <a class="bar-name" href="index.html" aria-label="Ramson. Home"><span data-logo>Ramson</span><span class="dot">.</span></a>
+  <nav aria-label="Main">
+    <a class="bar-work" href="projects.html">Projects</a>
+    <a class="bar-about" href="about.html">About</a>
+    <a class="bar-contact" href="contact.html" aria-current="page">Contact</a>
+  </nav>
+</header>
+
+<main class="ct" id="main" tabindex="-1">
+  <div class="ct-intro">
+    <h1 class="ct-title">Message me about your website</h1>
+    <p class="ct-lead">Tell me what it’s for, when you need it, and any sites you like the look of.</p>
+  </div>
+
+  <!-- The real details are written here so the page works without scripts.
+       contact.js replaces them with whatever is in content.js. -->
+  <a class="ct-slab" data-ct="instagram" href="https://ig.me/m/rmsn_grnd">
+    <span class="ct-slab-label">Instagram</span>
+    <span class="ct-handle" data-ct-text="instagram">rmsn_grnd</span>
+    <span class="ct-slab-action">Message on Instagram</span>
+  </a>
+
+  <div class="ct-rows">
+    <section class="ct-row" aria-labelledby="ct-email">
+      <h2 id="ct-email">Email</h2>
+      <p class="ct-value" data-ct-text="email">ramsonmaxwell57@gmail.com</p>
+      <div class="ct-actions">
+        <a class="button" data-ct="email" href="mailto:ramsonmaxwell57@gmail.com">Write an email</a>
+        <button class="button ct-copy" type="button" data-copy="email" aria-label="Copy email address" hidden>Copy</button>
+      </div>
+    </section>
+    <section class="ct-row" aria-labelledby="ct-phone">
+      <h2 id="ct-phone">Phone</h2>
+      <p class="ct-value" data-ct-text="phone">0917 156 3368</p>
+      <div class="ct-actions">
+        <a class="button" data-ct="phone" href="tel:+639171563368">Call me</a>
+        <button class="button ct-copy" type="button" data-copy="phone" aria-label="Copy phone number" hidden>Copy</button>
+      </div>
+    </section>
+  </div>
+  <p class="ct-links" hidden></p>
+  <p class="unseen ct-status" role="status"></p>
+</main>
+<footer class="contact" id="contact">
+  <canvas class="flow" aria-hidden="true"></canvas>
+  <div class="foot">
+    <a class="bar-name" href="index.html" aria-label="Ramson. Home"><span data-logo>Ramson</span><span class="dot">.</span></a>
+    <nav aria-label="Footer">
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="main.js"></script>
+<script src="contact.js"></script>
+<i id="page-end" hidden></i>
+</body>
+</html>

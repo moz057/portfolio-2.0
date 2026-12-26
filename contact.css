@@ -1,0 +1,81 @@
+/* Contact page only. Colours and type come from styles.css. */
+.ct {
+  padding: 28px var(--edge) clamp(40px, 6vh, 72px);
+}
+.ct-intro { display: grid; gap: 12px; margin-bottom: clamp(28px, 4.5vh, 48px); }
+.ct-title {
+  margin: 0;
+  max-width: 17ch;
+  font-size: clamp(2.25rem, 1.2rem + 4.6vw, 5.25rem);
+  font-family: var(--plain);
+  line-height: .98;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.ct-lead { margin: 0; max-width: 38ch; font-size: 1.0625rem; line-height: 1.5; color: var(--cement-dark); }
+
+/* The slab: one large tap target. */
+.ct-slab {
+  border-radius: var(--round); corner-shape: squircle;
+  position: relative;
+  display: grid;
+  gap: clamp(28px, 4vh, 56px);
+  padding: clamp(40px, 4vw, 56px) clamp(20px, 4vw, 56px);
+  container-type: inline-size;
+  background: var(--ink);
+  color: var(--cement-light);
+  text-decoration: none;
+  transition: transform .2s var(--settle);
+}
+.ct-slab-label { font-size: 1.0625rem; }
+.ct-handle {
+  /* --ct-chars is set by contact.js so any handle fills the slab. */
+  font-size: min(calc(172cqi / var(--ct-chars, 9)), 22rem);
+  font-family: var(--plain);
+  line-height: .95;
+  letter-spacing: -.045em;
+  margin-left: -.05em;
+  white-space: nowrap;
+}
+.ct-slab-action {
+  justify-self: start;
+  font-size: 1.25rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+  transition: text-underline-offset .2s var(--settle);
+}
+.ct-slab:active { transform: scale(.99); }
+
+.ct-rows { display: grid; }
+.ct-row { padding-block: clamp(28px, 4vh, 40px); }
+.ct-row + .ct-row { border-top: 2px solid var(--seam); }
+.ct-row h2 { margin: 0 0 6px; font-size: 1.0625rem; color: var(--cement-dark); }
+.ct-value {
+  margin: 0 0 20px;
+  font-size: clamp(1.25rem, .55rem + 1.65vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+.ct-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ct-copy { min-width: 112px; background: transparent; color: var(--ink); font-family: inherit; font-size: inherit; line-height: inherit; cursor: pointer; }
+.ct-copy[hidden], .ct-links[hidden] { display: none; }
+.ct-links { display: flex; flex-wrap: wrap; gap: 6px 24px; padding-top: 24px; }
+.ct-links .plain { padding: 10px 0 5px; }
+
+@media (hover: hover) {
+  .ct-slab:hover .ct-slab-action { text-underline-offset: .5em; }
+  .ct-copy:hover { background: var(--ink); color: var(--cement-light); }
+}
+@media (min-width: 760px) {
+  .ct { padding-top: 48px; }
+  .ct-intro { grid-template-columns: 7fr 5fr; align-items: end; column-gap: 48px; }
+  .ct-title { max-width: 18ch; }
+  .ct-rows { grid-template-columns: 1fr 1fr; }
+  .ct-row + .ct-row { border-top: 0; padding-left: 24px; }
+}
+@keyframes ct-open { from { clip-path: inset(0 100% 0 0 round var(--round)); } }
+.moves .ct-slab { animation: ct-open .9s var(--settle) .15s backwards; }
+.moves .ct-lead, .moves .ct-row { animation: rise .7s var(--settle) .35s backwards; }
+.moves .ct-row + .ct-row { animation-delay: .45s; }
